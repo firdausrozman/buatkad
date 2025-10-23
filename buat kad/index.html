@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Business Card</title> <!--Ni boleh ganti title kat tab-->
+    <link rel="icon" href="mypic.jpg" /> <!--Ni boleh guna favicon/ download gambar & referencekan-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"> <!--Bootstrap reference (utk guna icon bootstrap)-->
+    <link rel="stylesheet" href="stylesheet.css" /><!--link ke external .css file-->
+</head>
+
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen">
+        <div class="splash-content">
+            <img src="mypic.jpg" class="splash-logo" alt="Logo" width="150px">
+            <h1 style="font-size: 50px; margin-bottom: 0px;">Muhammad Firdaus B. Rozman</h1>
+            <h2 id="intro">HI Guys..</h2>
+        </div>
+        <!--Bubble effect (Splash Screen)-->
+        <div class="bubbles">
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+        </div>
+    </div>
+
+    <!-- Business Card dgn effect flipping -->
+    <div id="main-content" style="display: none;" class="business-card">
+        <div class="card">
+            <div class="card-content">
+                <div class="card-front">
+                    <button class="reverse-btn" onclick="flipCard(event)">↻</button> <!--Button utk flip card-->
+                    <!--Bahagian Depan-->
+                    <div id="contacts">
+                        <div class="name-title-front">
+                            <h1>Muhammad Firdaus B. Rozman</h1>
+                            <h3>( Entrepreneur | Web Developer | Marketer)</h3>
+                        </div>
+                        <div class="contact1">
+                            <i class="bi bi-telephone-fill"></i> <!--Ni logo phone dri bootstrap-->
+                            <a href="tel:60134245733" target="_blank">+601 234 5678</a><br />
+                        </div>
+                        <div class="contact2">
+                            <i class="bi bi-whatsapp"></i><!--Ni logo WA dri bootstrap-->
+                            <a href="https://wa.me/60134245733?text=Nak%20Digital%20Bisnes%20Kad" target="_blank">@Firdaus</a><br />
+                        </div>
+                        <div class="contact3">
+                            <i class="bi bi-envelope-fill"></i><!--Ni logo Email dri bootstrap-->
+                            <a href="mailto:muhammadfirdausrozman@gmail.com">muhammadfirdausrozman@gmail.com</a>
+                        </div>
+                    </div>
+                </div>
+                <!--Bahagian Belakang-->
+                <div class="card-back">
+                    <button class="reverse-btn" onclick="flipCard(event)">↻</button><!--Button utk flip card-->
+                    <div class="logo">
+                        <img src="mypic.jpeg" class="back-logo" alt="Logo" width="120px">
+                    </div>
+                    <div class="name-title-back">
+                        <h1>firdausrozman</h1>
+                        <h2>Live is short, but live is long</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script><!--link ke external .js file-->
+</body>
+
+</html>

@@ -1,0 +1,272 @@
+/* Tetapan asas dan susun atur */
+body {
+    font-family: Calibri, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #080808;
+    overflow: hidden;
+}
+
+/* Logo pada skrin pembukaan (dibulatkan) */
+.splash-logo {
+    border-radius: 50%;
+    width: 200px;
+}
+
+/* Gaya Kad Perniagaan (Flip 3D) */
+.business-card {
+    width: 600px;
+    height: 300px;
+    padding: 20px;
+    position: relative;
+    perspective: 1000px; /* Memberi efek 3D pada kad */
+}
+
+.card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.card-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s ease-in-out; /* Efek flip yang lancar */
+    transform-style: preserve-3d; /* Mengekalkan efek 3D untuk elemen anak */
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden; /* Sembunyikan bahagian belakang apabila menghadap jauh */
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.card-front {
+    background: url("https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExMGpibjh6aDZ5ZnhzM2o4ODJmdzd1MnRub21vcTY2bTRiYjZubnU4ciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/S4HKH9KgRGMdq/giphy.gif");
+    background-size: cover;
+    color: #fff;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3); /* Efek bayang */
+}
+
+.card-back {
+    background: url("https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExemVqcHQ3MjAwYTQ0eW80OXVyMGNzZ3NlZGh5b3B6Z3c4cDUxeDZweiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/znFOMXuHVkV36qzdbJ/giphy.gif"); 
+    background-size: cover;
+    color: #fff;
+    transform: rotateY(180deg);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3); /* Efek bayang */
+}
+
+/* Logo belakang kad (dibulatkan) */
+.back-logo {
+    border-radius: 50%;
+}
+
+/* Butang untuk terbalikkan kad */
+.reverse-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    border: none;
+    background: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #fff;
+    transition: color 0.3s;
+}
+
+.reverse-btn:hover {
+    color: #ddd; /* Warna lebih cerah semasa hover */
+}
+
+.card.flip .card-content {
+    transform: rotateY(180deg); /* Laksanakan efek flip */
+}
+
+/* Maklumat Perhubungan di bahagian depan dan belakang */
+.name-title-front h1 {
+    padding-left: 20px;
+    margin-bottom: 5px;
+}
+
+.name-title-front h3 {
+    padding-left: 20px;
+    margin-top: 5px;
+    margin-bottom: 50px;
+}
+
+.name-title-back h1 {
+    padding-left: 20px;
+    margin-bottom: 5px;
+}
+
+.name-title-back h2 {
+    padding-left: 20px;
+    margin-top: 2px;
+}
+
+/* Gaya untuk pautan (link) */
+a {
+    font-size: 22px;
+    color: #ffffff;
+    text-decoration-line: none;
+    transition: 0.5s;
+}
+
+a:hover,
+a:active,
+a:focus {
+    text-decoration: underline;
+}
+
+/* Susun atur bahagian kontak (ikon + teks) */
+#contacts {
+    position: absolute;
+    bottom: 40px;
+    z-index: 10;
+}
+
+.contact1,
+.contact2,
+.contact3 {
+    display: block;
+    margin-right: 30px; /* Laraskan mengikut keperluan */
+}
+
+.contact1 img,
+.contact2 img,
+.contact3 img {
+    width: 20px; /* Laraskan saiz imej */
+    height: auto;
+    margin-right: 10px; /* Laraskan mengikut keperluan */
+    margin-left: 20px;
+}
+
+/* Skrin Pembukaan (Splash Screen) */
+#splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #080808;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 1000;
+    overflow: hidden;
+    animation: fadeOut 6s ease forwards; /* Animasi pudar keluar (fade out) */
+}
+
+/* Kandungan teks pada skrin pembukaan */
+.splash-content {
+    text-align: center;
+    animation: fadeIn 3s ease; /* Animasi pudar masuk (fade in) untuk teks */
+}
+
+/* Kawasan gelembung hiasan pada skrin pembukaan */
+.bubbles {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Gaya setiap gelembung dan animasi naik */
+.bubble {
+    position: absolute;
+    bottom: -50px;
+    width: 20px;
+    height: 20px;
+    background-color: #fff;
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: bubbleUp 7s infinite;
+    left: 5%;
+}
+
+/* Saiz dan tempoh animasi berbeza untuk gelembung ke-2 hingga seterusnya */
+.bubble:nth-child(2) {
+    width: 60px;
+    height: 60px;
+    animation-duration: 8s;
+    left: 25%;
+}
+
+.bubble:nth-child(3) {
+    width: 40px;
+    height: 40px;
+    animation-duration: 12s;
+    left: 50%;
+}
+
+.bubble:nth-child(4) {
+    width: 20px;
+    height: 20px;
+    animation-duration: 10s;
+    left: 75%;
+}
+
+.bubble:nth-child(5) {
+    width: 40px;
+    height: 40px;
+    animation-duration: 15s;
+    left: 90%;
+}
+
+.bubble:nth-child(6) {
+    width: 20px;
+    height: 20px;
+    animation-duration: 17s;
+    left: 40%;
+}
+
+/* Nota: Terdapat dua definisi nth-child(6). Semak jika yang kedua sepatutnya nth-child(7). */
+.bubble:nth-child(6) {
+    width: 70px;
+    height: 70px;
+    animation-duration: 5s;
+    left: 60%;
+}
+
+/* Animasi pudar masuk */
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+/* Animasi pudar keluar */
+@keyframes fadeOut {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* Animasi gelembung naik ke atas */
+@keyframes bubbleUp {
+    0% {
+        transform: translateY(0);
+        opacity: 0.5;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh);
+        opacity: 0;
+    }
+}
